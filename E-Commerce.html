@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUXORA | Premium Shopping</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#090e20;color:#fff}
+header{position:sticky;top:0;z-index:10;background:#101a32ee;
+padding:18px 4%;display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:28px;font-weight:bold;color:#8deaff;letter-spacing:3px}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button{border:0;border-radius:10px;padding:11px 15px;
+background:#26385c;color:white;cursor:pointer;transition:.3s}
+button:hover{background:#a34ee9;transform:translateY(-3px)}
+.primary{background:linear-gradient(100deg,#168de7,#a34ee9)}
+main{max-width:1250px;width:94%;margin:30px auto}
+.page{display:none;animation:fade .4s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;
+gap:25px;padding:35px;border-radius:25px;
+background:linear-gradient(120deg,#163b65,#44245d)}
+.hero img{width:100%;height:350px;object-fit:cover;border-radius:20px}
+h1{font-size:42px;margin:15px 0}
+h2{margin:25px 0 15px}
+p{line-height:1.7;color:#cbd8eb}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card,.panel{background:#14213c;border:1px solid #30466a;
+border-radius:18px;padding:16px;overflow:hidden}
+.card{transition:.3s}
+.card:hover{transform:translateY(-7px);box-shadow:0 12px 30px #7b43c544}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:13px}
+.card h3{margin:12px 0}
+.price{color:#76eaff;font-size:22px;font-weight:bold;margin:10px 0}
+.field{width:100%;padding:14px;margin:9px 0;border-radius:9px;
+border:1px solid #52698b;background:#0b1730;color:white}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.banner{padding:30px;border-radius:20px;margin:20px 0;
+background:linear-gradient(100deg,#222b60,#632e78)}
+.small{font-size:13px;color:#8ce9ff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;padding:35px;color:#9fb4d3}
+@media(max-width:750px){.hero,.two{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ LUXORA</div>
+<nav>
+<button onclick="go('home')">Home</button>
+<button onclick="go('shop')">Shop</button>
+<button onclick="go('categories')">Categories</button>
+<button onclick="go('wishlist')">♡ Wishlist</button>
+<button onclick="go('cart')">🛒 Cart <span id="count">0</span></button>
+<button onclick="go('account')">Account</button>
+</nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<div class="hero">
+<div>
+<span class="small">DISCOVER THE EXTRAORDINARY</span>
+<h1>Shop Beyond Ordinary.</h1>
+<p>Explore exclusive collections, premium products and a new generation of online shopping.</p>
+<div class="actions">
+<button class="primary" onclick="go('shop')">Explore Collection →</button>
+<button onclick="go('about')">Discover LUXORA</button>
+</div>
+</div>
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000" alt="Luxury shopping store">
+</div>
+<div class="banner"><h2>✨ The Future of Shopping</h2>
+<p>Discover products that match your lifestyle.</p></div>
+<h2>Trending Products</h2>
+<div class="grid" id="featured"></div>
+<h2>Our Collections</h2>
+<div class="grid" id="homeCats"></div>
+</section>
+
+<section id="shop" class="page">
+<h1>Explore Our Collection</h1>
+<input class="field" id="search" placeholder="Search your favourite product..." oninput="render()">
+<div class="actions">
+<button onclick="setCat('All')">All</button>
+<button onclick="setCat('Fashion')">Fashion</button>
+<button onclick="setCat('Electronics')">Electronics</button>
+<button onclick="setCat('Beauty')">Beauty</button>
+<button onclick="setCat('Home')">Home</button>
+</div>
+<br><div class="grid" id="products"></div>
+</section>
+
+<section id="categories" class="page">
+<h1>Shop by Category</h1>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"><h2>Fashion</h2><button onclick="setCat('Fashion');go('shop')">Explore →</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"><h2>Electronics</h2><button onclick="setCat('Electronics');go('shop')">Explore →</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"><h2>Beauty</h2><button onclick="setCat('Beauty');go('shop')">Explore →</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700"><h2>Home</h2><button onclick="setCat('Home');go('shop')">Explore →</button></div>
+</div>
+</section>
+
+<section id="details" class="page">
+<button onclick="go('shop')">← Back to Shop</button>
+<div class="panel" id="detail"></div>
+</section>
+
+<section id="wishlist" class="page">
+<h1>♡ My Wishlist</h1><div class="grid" id="wishItems"></div>
+</section>
+
+<section id="cart" class="page">
+<h1>Shopping Bag 🛍</h1>
+<div class="two">
+<div class="panel" id="cartItems"></div>
+<div class="panel"><h2>Order Summary</h2>
+<p id="subtotal">Subtotal: ₹0</p><p>Delivery: FREE</p>
+<h2 id="total">Total: ₹0</h2>
+<button class="primary" onclick="go('checkout')">Continue to Checkout →</button>
+</div></div>
+</section>
+
+<section id="checkout" class="page">
+<h1>Checkout</h1><div class="panel">
+<input class="field" id="customer" placeholder="Full Name">
+<input class="field" id="email" placeholder="Email Address">
+<input class="field" id="phone" placeholder="Phone Number">
+<textarea class="field" id="address" placeholder="Full Delivery Address"></textarea>
+<select class="field" id="pay"><option>Cash on Delivery (Demo)</option><option>UPI (Demo)</option><option>Card (Demo)</option></select>
+<button class="primary" onclick="placeOrder()">Confirm Order →</button>
+<p class="small">Demo payment only. No real payment is collected.</p>
+</div></section>
+
+<section id="success" class="page">
+<div class="panel" style="text-align:center;padding:55px">
+<h1>🎉 Order Confirmed!</h1>
+<p>Your demo order has been placed successfully.</p>
+<h2 id="orderNumber"></h2>
+<button class="primary" onclick="go('tracking')">Track Order</button>
+<button onclick="go('shop')">Continue Shopping</button>
+</div></section>
+
+<section id="tracking" class="page">
+<h1>Order Tracking 📦</h1><div class="panel" id="track"></div>
+</section>
+
+<section id="account" class="page">
+<h1>My Account</h1><div class="two">
+<div class="panel"><h2>Customer Profile</h2>
+<input class="field" id="pname" placeholder="Your name">
+<input class="field" id="pemail" placeholder="Email">
+<button class="primary" onclick="saveProfile()">Save Profile</button>
+<p id="saved"></p></div>
+<div class="panel"><h2>Quick Links</h2>
+<button onclick="go('orders')">My Orders</button>
+<button onclick="go('wishlist')">My Wishlist</button>
+<button onclick="go('contact')">Contact Support</button>
+</div></div></section>
+
+<section id="orders" class="page"><h1>My Orders</h1><div class="panel" id="orderList"></div></section>
+
+<section id="about" class="page">
+<div class="hero"><div><h1>About LUXORA</h1>
+<p>LUXORA is a modern concept shopping platform built around discovery, convenience and style.</p></div>
+<img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900" alt="Shopping collection"></div>
+</section>
+
+<section id="contact" class="page">
+<h1>Contact Us</h1><div class="panel">
+<input class="field" placeholder="Your name">
+<input class="field" placeholder="Email">
+<textarea class="field" placeholder="Your message"></textarea>
+<button class="primary" onclick="alert('Demo message submitted!')">Send Message</button>
+</div></section>
+
+</main>
+<footer>✦ LUXORA — Discover. Experience. Enjoy. © 2026</footer>
+
+<script>
+const products=[
+[1,"Urban Sneakers","Fashion",2499,"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"],
+[2,"Classic Watch","Fashion",3299,"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"],
+[3,"Wireless Headphones","Electronics",2799,"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"],
+[4,"Smart Camera","Electronics",5499,"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700"],
+[5,"Luxury Perfume","Beauty",1899,"https://images.unsplash.com/photo-1541643600914-78b084683601?w=700"],
+[6,"Skincare Set","Beauty",1299,"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"],
+[7,"Modern Lamp","Home",1599,"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700"],
+[8,"Travel Backpack","Fashion",1799,"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700"],
+[9,"Coffee Set","Home",999,"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700"],
+[10,"Gaming Controller","Electronics",2199,"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700"],
+[11,"Sunglasses","Fashion",899,"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"],
+[12,"Decor Vase","Home",1199,"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=700"]
+];
+let cart=[],wish=[],orders=[],category="All",lastOrder=null;
+
+function go(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="cart")showCart();
+if(id==="wishlist")showWish();
+if(id==="orders")showOrders();
+if(id==="tracking")showTrack();
+window.scrollTo(0,0);
+}
+function card(p){
+return `<div class="card"><img src="${p[4]}" alt="${p[1]}">
+<span class="small">${p[2]}</span><h3>${p[1]}</h3>
+<div class="price">₹${p[3]}</div>
+<div class="actions"><button onclick="details(${p[0]})">View Details</button>
+<button class="primary" onclick="add(${p[0]})">Add to Cart</button>
+<button onclick="toggleWish(${p[0]})">♡</button></div></div>`;
+}
+function render(){
+let q=(document.getElementById("search")?.value||"").toLowerCase();
+let list=products.filter(p=>(category==="All"||p[2]===category)&&p[1].toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(card).join("")||"No products found.";
+}
+function setCat(c){category=c;go("shop");render()}
+function details(id){
+let p=products.find(x=>x[0]===id);
+document.getElementById("detail").innerHTML=`<div class="two">
+<img src="${p[4]}" style="width:100%;border-radius:15px" alt="${p[1]}">
+<div><span class="small">${p[2]}</span><h1>${p[1]}</h1>
+<p>Discover quality, style and great value with this exclusive LUXORA product.</p>
+<div class="price">₹${p[3]}</div>
+<button class="primary" onclick="add(${id});go('cart')">Add to Bag</button>
+<button onclick="toggleWish(${id})">♡ Wishlist</button></div></div>`;
+go("details");
+}
+function add(id){
+let x=cart.find(p=>p.id===id);
+if(x)x.qty++;else cart.push({id,qty:1});
+updateCount();alert("Added to your shopping bag!");
+}
+function updateCount(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function toggleWish(id){
+wish.includes(id)?wish=wish.filter(x=>x!==id):wish.push(id);
+alert("Wishlist updated!");
+}
+function showWish(){document.getElementById("wishItems").innerHTML=wish.map(id=>card(products.find(p=>p[0]===id))).join("")||"Your wishlist is empty."}
+function showCart(){
+let total=0;
+document.getElementById("cartItems").innerHTML=cart.map(x=>{
+let p=products.find(y=>y[0]===x.id);total+=p[3]*x.qty;
+return `<div style="padding:12px;border-bottom:1px solid #456">
+${p[1]} — ₹${p[3]} × ${x.qty}
+<button onclick="change(${x.id},-1)">−</button>
+<button onclick="change(${x.id},1)">+</button></div>`;
+}).join("")||"Your bag is empty.";
+document.getElementById("subtotal").textContent="Subtotal: ₹"+total;
+document.getElementById("total").textContent="Total: ₹"+total;
+}
+function change(id,n){
+let x=cart.find(y=>y.id===id);x.qty+=n;
+if(x.qty<1)cart=cart.filter(y=>y.id!==id);
+updateCount();showCart();
+}
+function placeOrder(){
+if(!cart.length)return alert("Your bag is empty.");
+if(!customer.value.trim()||!email.value.trim()||!phone.value.trim()||!address.value.trim())return alert("Complete all delivery details.");
+let total=cart.reduce((s,x)=>s+products.find(p=>p[0]===x.id)[3]*x.qty,0);
+lastOrder={id:"LX"+Date.now().toString().slice(-7),name:customer.value,total,status:"Order confirmed"};
+orders.push(lastOrder);cart=[];updateCount();
+orderNumber.textContent="Order ID: "+lastOrder.id;go("success");
+}
+function showTrack(){track.innerHTML=lastOrder?`<h2>${lastOrder.id}</h2><p>✓ Order placed</p><p>○ Processing</p><p>○ Shipped</p><p>○ Delivered</p>`:"No order to track yet."}
+function showOrders(){orderList.innerHTML=orders.map(x=>`<div class="panel">Order ${x.id}<h3>₹${x.total}</h3>${x.status}</div>`).join("")||"No orders yet."}
+function saveProfile(){localStorage.setItem("luxoraProfile",JSON.stringify({name:pname.value,email:pemail.value}));saved.textContent="Profile saved successfully!"}
+document.getElementById("featured").innerHTML=products.slice(0,6).map(card).join("");
+document.getElementById("homeCats").innerHTML=["Fashion","Electronics","Beauty"].map(c=>`<div class="card"><h2>${c}</h2><button onclick="setCat('${c}')">Explore Collection →</button></div>`).join("");
+render();
+</script>
+</body>
+</html>
